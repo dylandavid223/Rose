@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Black Rose</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <h1 class="sr-only">Black Rose</h1>
+
+    <section class="stage" id="stage">
+      <canvas
+        id="rose"
+        tabindex="0"
+        aria-label="A black rose glowing inside a containment barrier. Drag to orbit it, scroll or pinch to zoom, double-click to reset."
+      ></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="fade-veil" aria-hidden="true"></div>
+    </section>
+
+    <footer class="colour-bar">
+      <div class="colour-track" role="group" aria-label="Flower colour">
+        <button type="button" class="neon-orb" data-theme="crimson" aria-label="Crimson" aria-pressed="false"></button>
+        <button type="button" class="neon-orb" data-theme="magenta" aria-label="Magenta" aria-pressed="false"></button>
+        <button type="button" class="neon-orb is-active" data-theme="violet" aria-label="Violet" aria-pressed="true"></button>
+        <button type="button" class="neon-orb" data-theme="sapphire" aria-label="Sapphire" aria-pressed="false"></button>
+        <button type="button" class="neon-orb" data-theme="cyan" aria-label="Cyan" aria-pressed="false"></button>
+        <button type="button" class="neon-orb" data-theme="emerald" aria-label="Emerald" aria-pressed="false"></button>
+        <button type="button" class="neon-orb" data-theme="amber" aria-label="Amber" aria-pressed="false"></button>
+        <button type="button" class="neon-orb" data-theme="pearl" aria-label="Pearl" aria-pressed="false"></button>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

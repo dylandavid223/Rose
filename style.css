@@ -1,0 +1,247 @@
+:root {
+  --bg: #020204;
+  --ink: #e9e4ff;
+
+  /* Updated by script.js when a colour orb is chosen. */
+  --primary: #b026ff;
+  --hot: #ff2fd6;
+  --inner: #f3c2ff;
+  --accent: #00e5ff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  overscroll-behavior: none;
+}
+
+body {
+  overflow: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow-x: clip;
+  background: var(--bg);
+}
+
+/* Stage */
+
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.stage canvas:active {
+  cursor: grabbing;
+}
+
+.stage canvas:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.vignette,
+.scanlines,
+.fade-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 42%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.22) 0,
+    rgba(0, 0, 0, 0.22) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.32;
+}
+
+.fade-veil {
+  background: var(--bg);
+  animation: fade-veil 1.6s ease 0.25s forwards;
+}
+
+@keyframes fade-veil {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Bottom colour bar */
+
+.colour-bar {
+  position: relative;
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0) 55%);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--primary) 8%, transparent) 28%,
+      color-mix(in srgb, var(--hot) 13%, transparent) 50%,
+      color-mix(in srgb, var(--primary) 8%, transparent) 72%,
+      transparent 100%
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0) 55%);
+  transition: background 700ms ease;
+}
+
+.colour-bar::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 2%,
+    var(--primary) 30%,
+    var(--inner) 50%,
+    var(--hot) 70%,
+    transparent 98%
+  );
+  box-shadow:
+    0 0 16px 2px var(--primary),
+    0 0 42px 6px color-mix(in srgb, var(--primary) 40%, transparent);
+  transition: background 700ms ease, box-shadow 700ms ease;
+}
+
+.colour-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 1rem 0.75rem max(1rem, env(safe-area-inset-bottom));
+  scrollbar-width: none;
+}
+
+.colour-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Neon orbs. Per-orb colours arrive as --orb-* from script.js. */
+
+.neon-orb {
+  --orb-primary: #b026ff;
+  --orb-hot: #ff2fd6;
+  --orb-inner: #f3c2ff;
+  --orb-outer: #8b3dff;
+
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ffffff 0%,
+    var(--orb-inner) 18%,
+    var(--orb-primary) 52%,
+    var(--orb-outer) 100%
+  );
+  box-shadow:
+    0 0 8px 1px var(--orb-primary),
+    0 0 20px 3px color-mix(in srgb, var(--orb-primary) 60%, transparent),
+    0 0 40px 7px color-mix(in srgb, var(--orb-primary) 27%, transparent),
+    inset 0 0 6px rgba(255, 255, 255, 0.53);
+  filter: brightness(1.15) saturate(1.45);
+  transition: box-shadow 300ms ease, transform 300ms ease;
+}
+
+.neon-orb:hover {
+  transform: scale(1.1);
+}
+
+.neon-orb:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.neon-orb.is-active {
+  transform: scale(1.2);
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 3.5px var(--orb-inner),
+    0 0 14px 3px var(--orb-primary),
+    0 0 36px 9px color-mix(in srgb, var(--orb-primary) 80%, transparent),
+    0 0 68px 16px color-mix(in srgb, var(--orb-hot) 40%, transparent),
+    inset 0 0 8px rgba(255, 255, 255, 0.67);
+}
+
+@media (min-width: 640px) {
+  .colour-track {
+    gap: 1.25rem;
+    padding-top: 1.25rem;
+  }
+
+  .neon-orb {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-veil {
+    animation: none;
+    opacity: 0;
+  }
+
+  .neon-orb {
+    transition: none;
+  }
+}
